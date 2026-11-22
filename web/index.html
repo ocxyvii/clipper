@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="color-scheme" content="dark" />
+<title>clipper studio — one link in, shorts out</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23d9ff57'/%3E%3Cpath d='M12 9v14l11-7z' fill='%230b0f02'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="topbar">
+  <a class="brand" href="/">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="2.5" width="18" height="19" rx="4.5" stroke="currentColor" stroke-width="1.6"/><path d="M10 8.2v7.6l6-3.8z" fill="currentColor"/></svg>
+    </span>
+    <span class="brand-word">clipper</span>
+    <span class="brand-tag">studio</span>
+  </a>
+  <div class="topbar-right">
+    <span class="local-pill"><i class="pulse"></i> runs on this Mac</span>
+    <a class="toplink" href="#how">How it works</a>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="composer">
+    <div class="intro">
+      <p class="eyebrow">Link → clips</p>
+      <h1>One link in.<br /><em>A week of shorts out.</em></h1>
+      <p class="lede">
+        Paste any video, name the clip, say what it should cover. Clipper finds the
+        moments, frames them for the feed, sets the title in the picture and
+        normalises the sound — ready to upload, not ready to edit.
+      </p>
+    </div>
+
+    <form id="job-form" class="panel form" autocomplete="off" novalidate>
+      <label class="field">
+        <span class="label">Video link <span class="req">required</span></span>
+        <span class="input-shell">
+          <svg class="input-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M10.5 13.5a4 4 0 0 0 5.7 0l2.6-2.6a4 4 0 1 0-5.7-5.7l-1.2 1.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M13.5 10.5a4 4 0 0 0-5.7 0l-2.6 2.6a4 4 0 1 0 5.7 5.7l1.2-1.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <input id="input" name="input" type="text" placeholder="https://www.youtube.com/watch?v=…" spellcheck="false" />
+          <button type="button" class="ghost-btn" id="paste">Paste</button>
+        </span>
+        <span class="help">YouTube, Vimeo, X, TikTok, Twitch, a direct MP4 — or a path to a file on this Mac.</span>
+      </label>
+
+      <label class="field">
+        <span class="label">Title in the clip <span class="opt">optional · burned in</span></span>
+        <textarea id="title" rows="2" maxlength="240" placeholder="How to make money day trading in 2026"></textarea>
+        <span class="help">Auto-wrapped, auto-sized, safe-area aware. Separate titles with <code>|</code> to give each clip its own line.</span>
+      </label>
+
+      <label class="field">
+        <span class="label">What is it about? <span class="opt">optional · sharpens the cut</span></span>
+        <input id="topic" type="text" placeholder="day trading, risk, 2026" />
+        <span class="help">Clipper reads the captions and keeps the stretches that actually talk about this, instead of just the loudest ones.</span>
+      </label>
+
+      <div class="field">
+        <span class="label">Length</span>
+        <div class="chips" id="length-chips" role="group" aria-label="Clip length">
+          <button type="button" class="chip" data-min="15" data-max="15">15s</button>
+          <button type="button" class="chip is-on" data-min="30" data-max="30">30s</button>
+          <button type="button" class="chip" data-min="60" data-max="60">1 min</button>
+          <button type="button" class="chip" data-min="120" data-max="120">2 min</button>
+          <button type="button" class="chip" data-min="180" data-max="300">3–5 min</button>
+          <button type="button" class="chip chip-custom" data-custom="1">Custom</button>
+        </div>
+        <div class="custom-range" id="custom-range" hidden>
+          <label>from <input id="min-seconds" type="number" min="3" max="600" step="1" value="45" /><span>s</span></label>
+          <span class="dash">→</span>
+          <label>to <input id="max-seconds" type="number" min="3" max="600" step="1" value="90" /><span>s</span></label>
+        </div>
+        <span class="help">3 seconds to 10 minutes. Give a range and each moment settles at its natural length.</span>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <span class="label">How many</span>
+          <div class="chips" id="count-chips" role="group" aria-label="Clip count">
+            <button type="button" class="chip" data-count="1">1</button>
+            <button type="button" class="chip is-on" data-count="3">3</button>
+            <button type="button" class="chip" data-count="5">5</button>
+            <button type="button" class="chip" data-count="10">10</button>
+          </div>
+        </div>
+        <div class="field">
+          <span class="label">Frame</span>
+          <div class="chips" id="aspect-chips" role="group" aria-label="Aspect ratio">
+            <button type="button" class="chip is-on" data-aspect="9:16">9:16</button>
+            <button type="button" class="chip" data-aspect="4:5">4:5</button>
+            <button type="button" class="chip" data-aspect="1:1">1:1</button>
+            <button type="button" class="chip" data-aspect="16:9">16:9</button>
+          </div>
+        </div>
+      </div>
+
+      <details class="advanced">
+        <summary><span>Finishing</span>          <span class="summary-hint">quality · encode · download · title</span></summary>
+        <div class="advanced-body">
+          <label class="field">
+            <span class="label">Quality</span>
+            <select id="crf">
+              <option value="17">Master · CRF 17</option>
+              <option value="19" selected>High · CRF 19</option>
+              <option value="22">Fast · CRF 22</option>
+            </select>
+          </label>
+          <label class="field">
+            <span class="label">Encode</span>
+            <select id="preset">
+              <option value="veryfast">Fast</option>
+              <option value="fast">Balanced</option>
+              <option value="medium" selected>High</option>
+              <option value="slow">Master</option>
+            </select>
+          </label>
+          <label class="field">
+            <span class="label">Source cap</span>
+            <select id="max-height">
+              <option value="720">720p</option>
+              <option value="1080" selected>1080p</option>
+              <option value="1440">1440p</option>
+              <option value="2160">2160p · 4K</option>
+            </select>
+          </label>
+          <label class="field">
+            <span class="label">Title position</span>
+            <select id="title-pos">
+              <option value="top" selected>Top safe area</option>
+              <option value="bottom">Above captions</option>
+            </select>
+          </label>
+          <label class="field">
+            <span class="label">Framing</span>
+            <select id="frame">
+              <option value="blur" selected>Blurred cover</option>
+              <option value="crop">Full-bleed crop</option>
+            </select>
+          </label>
+          <label class="field wide">
+            <span class="label">Cookies file <span class="opt">private or age-gated links</span></span>
+            <input id="cookies" type="text" placeholder="/Users/you/cookies.txt" spellcheck="false" />
+          </label>
+          <label class="check wide">
+            <input id="captions" type="checkbox" checked />
+            <span>Read the captions and cut on complete sentences <em>recommended</em></span>
+          </label>
+          <label class="check wide">
+            <input id="subtitles" type="checkbox" checked />
+            <span>Burn in word-timed captions, active word highlighted <em>recommended</em></span>
+          </label>
+        </div>
+      </details>
+
+      <button class="submit" id="submit" type="submit">
+        <span class="submit-label">Cut the clips</span>
+        <span class="submit-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h13M13 6.5 18.5 12 13 17.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+      </button>
+      <p class="form-note" id="form-note">No upload, no account, no watermark. Everything is encoded on this machine.</p>
+    </form>
+
+    <section class="how" id="how">
+      <h2>What happens under the hood</h2>
+      <ol class="how-list">
+        <li><span>01</span><div><b>Resolve</b><p>yt-dlp pulls the best stream up to your cap and caches it, so re-runs are free.</p></div></li>
+        <li><span>02</span><div><b>Understand</b><p>Audio loudness, shot rhythm and the captions are read across the whole video.</p></div></li>
+        <li><span>03</span><div><b>Choose</b><p>Every second is scored; the strongest, non-overlapping moments win and snap to cuts.</p></div></li>
+        <li><span>04</span><div><b>Finish</b><p>Bars trimmed, blurred cover behind a sharp frame, title set, word-timed captions burned in, −14 LUFS, faststart.</p></div></li>
+      </ol>
+    </section>
+  </section>
+
+  <aside class="studio panel" id="studio" aria-live="polite">
+    <div class="studio-bar">
+      <span class="status" id="status" data-state="ready"><i></i><span id="status-text">Ready</span></span>
+      <span class="studio-meta" id="studio-meta">waiting for a link</span>
+      <button class="text-btn" id="new-job" type="button" hidden>New job</button>
+    </div>
+
+    <div class="idle" id="idle">
+      <div class="idle-art" aria-hidden="true">
+        <span class="orb orb-a"></span>
+        <span class="orb orb-b"></span>
+        <div class="frame f1"></div>
+        <div class="frame f2"><span class="frame-title">THE<br />GOOD<br />PART</span></div>
+        <div class="frame f3"></div>
+      </div>
+      <h2>Find the part<br />worth posting.</h2>
+      <ul class="features">
+        <li><b>Moment search</b><span>Loudness, cutting rhythm and your topic, scored against every second of the source.</span></li>
+        <li><b>Feed-native framing</b><span>Sharp picture over a blurred cover, baked-in bars removed, audio at −14 LUFS.</span></li>
+        <li><b>Type that holds</b><span>Bold headlines, balanced lines, a soft scrim so the words read over any footage.</span></li>
+      </ul>
+      <div class="recent" id="recent" hidden>
+        <span class="recent-label">Recent</span>
+        <div class="recent-list" id="recent-list"></div>
+      </div>
+    </div>
+
+    <div class="running" id="running" hidden>
+      <div class="now" id="now">
+        <p class="eyebrow">Now cutting</p>
+        <h2 id="now-title">Reading the link…</h2>
+        <p id="now-sub">This panel updates as each stage finishes.</p>
+      </div>
+      <ol class="stages" id="stages"></ol>
+      <div class="clip-rows" id="clip-rows"></div>
+      <div class="console" id="console" aria-label="Job log"></div>
+    </div>
+
+    <div class="results" id="results" hidden>
+      <div class="results-head">
+        <div>
+          <p class="eyebrow">Ready to post</p>
+          <h2 id="result-title">Your clips</h2>
+          <p class="result-meta" id="result-meta"></p>
+        </div>
+      </div>
+      <div class="clip-grid" id="clip-grid"></div>
+      <div class="results-foot">
+        <code id="output-dir"></code>
+        <button class="text-btn" id="copy-path" type="button">Copy folder path</button>
+      </div>
+    </div>
+  </aside>
+</main>
+
+<footer class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span>1080 × 1920</span><span class="dot">·</span>
+    <span>H.264 high profile</span><span class="dot">·</span>
+    <span>−14 LUFS</span><span class="dot">·</span>
+    <span>faststart</span><span class="dot">·</span>
+    <span>scene-snapped cuts</span><span class="dot">·</span>
+    <span>titles burned in</span><span class="dot">·</span>
+    <span>caption-aware</span>
+  </div>
+</footer>
+
+<script src="/app.js" type="module"></script>
+</body>
+</html>

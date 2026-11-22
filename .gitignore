@@ -1,0 +1,7 @@
+outputs/
+.cache/
+clipper.config.json
+node_modules/
+*.log
+.DS_Store
+bin/

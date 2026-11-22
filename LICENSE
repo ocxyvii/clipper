@@ -1,0 +1,86 @@
+CLIPPER — COMMERCIAL LICENSE
+Version 1.0
+
+Copyright (c) 2026 [YOUR NAME OR COMPANY]. All rights reserved.
+
+This is a commercial license, not an open-source license. Please have your own
+lawyer review it before you sell copies; it is a starting draft, not legal advice.
+
+1. PARTIES AND DEFINITIONS
+
+"Author" means the copyright holder named above. "Licensee" means the person or
+business that purchased a copy of the software. "Software" means the clipper
+source code, its web interface, scripts, documentation and any updates supplied
+by the Author, excluding third-party components listed in section 6. "Output"
+means the video files, stills, manifests and other media the Licensee produces
+with the Software.
+
+2. GRANT OF LICENSE
+
+Subject to payment of the applicable fee and to this document, the Author grants
+the Licensee a perpetual, worldwide, non-exclusive, non-transferable license to:
+
+  a. install and run the Software on computers owned or controlled by the
+     Licensee, for the Licensee's own commercial and non-commercial work;
+  b. produce an unlimited number of Output files, for the Licensee and for the
+     Licensee's clients, with no per-clip, per-day or per-seat limit;
+  c. modify the Software for the Licensee's internal use.
+
+3. RESTRICTIONS
+
+The Licensee may not:
+
+  a. sell, resell, sublicense, rent, lease, publish or otherwise distribute the
+     Software's source code, in whole or in substantial part;
+  b. offer the Software, or a service substantially built on it, as a hosted or
+     managed product for third parties without a separate written agreement;
+  c. remove or alter copyright, license or attribution notices in the source;
+  d. use the Software to infringe third-party rights, including by clipping
+     footage the Licensee has no right to use.
+
+4. OWNERSHIP
+
+The Author retains all right, title and interest in the Software. The Licensee
+owns the Output it creates, subject to the rights attached to the source footage
+and to any third-party components used in it.
+
+5. UPDATES AND SUPPORT
+
+This license covers the version supplied at purchase and any updates the Author
+chooses to provide. Support, if any, is described separately in writing.
+
+6. THIRD-PARTY COMPONENTS
+
+The Software invokes ffmpeg/ffprobe and yt-dlp, which are not part of this
+license and remain under their own terms (ffmpeg: LGPL/GPL depending on the
+build; yt-dlp: Unlicense). The Licensee is responsible for complying with those
+terms and for the licences of any footage it processes.
+
+7. NO WARRANTY
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
+FOR A PARTICULAR PURPOSE AND NON-INFRINGEMENT. THE AUTHOR DOES NOT WARRANT THAT
+THE SOFTWARE WILL BE ERROR-FREE OR UNINTERRUPTED.
+
+8. LIMITATION OF LIABILITY
+
+TO THE MAXIMUM EXTENT PERMITTED BY LAW, THE AUTHOR SHALL NOT BE LIABLE FOR ANY
+INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL OR PUNITIVE DAMAGES, OR FOR ANY LOSS
+OF PROFITS, REVENUE, DATA OR GOODWILL, ARISING OUT OF OR RELATED TO THE SOFTWARE.
+THE AUTHOR'S TOTAL LIABILITY UNDER THIS LICENSE SHALL NOT EXCEED THE FEE THE
+LICENSEE PAID FOR THE SOFTWARE.
+
+9. TERM AND TERMINATION
+
+This license is effective on purchase and continues until terminated. It
+terminates automatically if the Licensee breaches section 3. On termination the
+Licensee must stop using and delete the Software, but may keep and use Output
+already produced.
+
+10. GENERAL
+
+This document is the entire agreement between the parties on its subject and
+replaces any prior discussions. If a provision is held unenforceable, the rest
+remains in effect. It is governed by the laws of [JURISDICTION], and disputes
+belong to the courts of [JURISDICTION].

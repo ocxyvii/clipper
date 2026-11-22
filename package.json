@@ -1,0 +1,22 @@
+{
+  "name": "clipper",
+  "version": "1.3.0",
+  "description": "Turn any video link into titled, platform-ready vertical clips — CLI and local studio UI.",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "bin": {
+    "clip": "./src/cli.ts"
+  },
+  "scripts": {
+    "clip": "node src/cli.ts",
+    "analyze": "node src/cli.ts analyze",
+    "studio": "node src/server.ts",
+    "verify": "node scripts/verify-sync.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "ui": "node src/server.ts",
+    "start": "node src/server.ts"
+  }
+}
